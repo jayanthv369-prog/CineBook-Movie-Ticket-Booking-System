@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBook — Book Movie Tickets Online</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+                <div class="brand-icon">&#127916;</div>
+                <div class="brand-text">Cine<span>Book</span></div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="movies.html" class="nav-link">Movies</a>
+                <a href="bookings.html" class="nav-link">My Bookings</a>
+                <button type="button" class="nav-link" data-info="support" style="background:none;border:none;cursor:pointer;">Help &amp; Support</button>
+                <a href="admin.html" class="nav-link">Admin</a>
+            </nav>
+
+            <div class="nav-actions">
+                <form class="nav-search" id="navSearchForm">
+                    <span class="search-icon">&#128269;</span>
+                    <input type="text" id="navSearchInput" placeholder="Search movies...">
+                </form>
+                <div id="authArea"></div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">&#9776;</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- FULL-BLEED CINEMATIC HERO BANNER -->
+        <section class="hero-showcase">
+            <div class="hero-bg-media">
+                <img class="hero-bg-img" id="heroBackdropImg" src="assets/images/interstellar-backdrop.jpg" alt="Featured Movie Backdrop" onerror="this.onerror=null;this.src='assets/images/fallback-backdrop.svg';">
+                <div class="hero-bg-scrim"></div>
+            </div>
+
+            <div class="container hero-content-wrap">
+                <div class="hero-content">
+                    <div class="hero-eyebrow" id="heroEyebrow">
+                        <span class="pulse-dot"></span>
+                        Exclusive Show (Experience in IMAX &amp; Dolby Atmos)
+                    </div>
+                    <h1 class="hero-title" id="heroTitle">Loading Featured Movie...</h1>
+                    <div class="hero-meta-line" id="heroMeta"></div>
+                    <p class="hero-desc" id="heroDesc">
+                        Experience cinema in breathtaking IMAX Laser &amp; Dolby Atmos. Reserve your preferred seats online in seconds.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#" class="btn btn-primary btn-lg" id="heroBookBtn">Book Tickets</a>
+                        <a href="movies.html" class="btn btn-secondary btn-lg">Explore Movies</a>
+                    </div>
+                </div>
+
+                <div class="hero-bottom-bar">
+                    <div class="dsa-strip" id="heroStatsStrip">
+                        <div class="dsa-chip">
+                            <span>Now Showing:</span>
+                            <strong id="statMoviesCount">--</strong>
+                        </div>
+                        <div class="dsa-chip">
+                            <span>Seats Available:</span>
+                            <strong id="statAvailCount">--</strong>
+                        </div>
+                        <div class="dsa-chip">
+                            <span>Tickets Booked:</span>
+                            <strong id="statHistoryCount">--</strong>
+                        </div>
+                    </div>
+
+                    <div class="hero-dots" id="heroDots" aria-label="Featured movies carousel"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOW SHOWING -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Now Showing</h2>
+                        <p class="section-subtitle">Catch the latest blockbusters in IMAX Laser and Dolby Atmos near you.</p>
+                    </div>
+                    <a href="movies.html" class="view-all-link">Explore Movies &rarr;</a>
+                </div>
+                <div class="movies-grid" id="nowShowingGrid">
+                    <div class="loading-box" style="grid-column:1/-1;"><div class="spinner"></div><span>Loading movies...</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMING SOON -->
+        <section class="section" id="coming-soon" style="padding-top: 8px;">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Coming Soon</h2>
+                        <p class="section-subtitle">Upcoming theatrical releases &mdash; stay tuned for advance ticket openings.</p>
+                    </div>
+                    <a href="movies.html" class="view-all-link">View all &rarr;</a>
+                </div>
+                <div class="movies-grid" id="upcomingGrid"></div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE PROMO BANNER -->
+        <section class="section" style="padding-top: 4px; padding-bottom: 12px;">
+            <div class="container">
+                <div class="promo-banner">
+                    <div>
+                        <span class="badge badge-purple" style="margin-bottom: 10px;">IMAX LASER &bull; DOLBY ATMOS &bull; LUXURY RECLINERS</span>
+                        <h3>Reserve Your Favourite Seat in Seconds</h3>
+                        <p>Enjoy interactive seat selection, instant digital tickets, and effortless cancellations across CineBook partner cinemas.</p>
+                    </div>
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                        <a href="movies.html" class="btn btn-primary">Book Tickets</a>
+                        <a href="bookings.html" class="btn btn-secondary">My Bookings</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRENDING MOVIES -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Trending Movies</h2>
+                        <p class="section-subtitle">Top-rated audience picks selling fast across multiplexes.</p>
+                    </div>
+                    <a href="movies.html" class="view-all-link">View all &rarr;</a>
+                </div>
+                <div class="movies-grid" id="trendingGrid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="brand">
+                        <div class="brand-icon">&#127916;</div>
+                        <div class="brand-text">Cine<span>Book</span></div>
+                    </a>
+                    <p class="footer-brand-desc">
+                        Your premier destination for movie showtimes, interactive seat reservations, and digital cinema passes across IMAX and Dolby Atmos theatres.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Discover</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Now Showing</a></li>
+                        <li><a href="index.html#coming-soon">Coming Soon</a></li>
+                        <li><a href="movies.html">Explore Movies</a></li>
+                        <li><a href="movies.html">Book Tickets</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="bookings.html">My Bookings</a></li>
+                        <li><button type="button" data-info="support">Help &amp; Support</button></li>
+                        <li><button type="button" data-info="contact">Contact Us</button></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><button type="button" data-info="about">About Us</button></li>
+                        <li><button type="button" data-info="privacy">Privacy Policy</button></li>
+                        <li><button type="button" data-info="terms">Terms of Service</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 CineBook Entertainment. All rights reserved.</span>
+                <div class="footer-legal-inline">
+                    <button type="button" data-info="privacy">Privacy Policy</button>
+                    <button type="button" data-info="terms">Terms</button>
+                    <button type="button" data-info="support">Support</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="js/app.js"></script>
+    <script src="js/movies.js"></script>
+</body>
+</html>

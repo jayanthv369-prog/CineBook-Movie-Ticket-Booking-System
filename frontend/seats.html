@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Seats &amp; Confirm Booking — CineBook</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+                <div class="brand-icon">&#127916;</div>
+                <div class="brand-text">Cine<span>Book</span></div>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="movies.html" class="nav-link active">Movies</a>
+                <a href="bookings.html" class="nav-link">My Bookings</a>
+                <button type="button" class="nav-link" data-info="support" style="background:none;border:none;cursor:pointer;">Help &amp; Support</button>
+                <a href="admin.html" class="nav-link">Admin</a>
+            </nav>
+            <div class="nav-actions">
+                <form class="nav-search" id="navSearchForm">
+                    <span class="search-icon">&#128269;</span>
+                    <input type="text" id="navSearchInput" placeholder="Search movies...">
+                </form>
+                <div id="authArea"></div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">&#9776;</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+            <div>
+                <h1 id="seatPageTitle">Select Your Seats</h1>
+                <p id="seatPageSubtitle">Loading real-time auditorium seating...</p>
+            </div>
+            <div id="showContextBadges" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
+    </section>
+
+    <main class="section">
+        <div class="container">
+            <div class="seats-layout">
+                <!-- LEFT: 30-SEAT CINEMA MAP -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Auditorium Seating</h2>
+                        <button class="btn btn-secondary btn-sm" id="refreshSeatsBtn" type="button">&#8635; Refresh Seats</button>
+                    </div>
+
+                    <div class="seat-legend">
+                        <div class="legend-item"><span class="legend-box available"></span> Available</div>
+                        <div class="legend-item"><span class="legend-box booked"></span> Booked</div>
+                        <div class="legend-item"><span class="legend-box selected"></span> Selected</div>
+                        <div class="legend-item"><span class="legend-box pending"></span> Reserved (Pending)</div>
+                    </div>
+
+                    <div class="cinema-screen-wrap">
+                        <div class="cinema-screen"></div>
+                        <div class="cinema-screen-label">All Eyes This Way &mdash; Screen</div>
+                    </div>
+
+                    <div class="seat-rows" id="seatGridContainer">
+                        <div class="loading-box"><div class="spinner"></div><span>Loading seating chart...</span></div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: BOOKING SUMMARY & CHECKOUT -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Booking Summary</h2>
+                        <span class="badge badge-purple">Instant E-Ticket</span>
+                    </div>
+
+                    <div id="summaryDetails" style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">
+                        <div style="display:flex;justify-content:space-between;color:var(--text-secondary);">
+                            <span>Movie</span>
+                            <strong id="sumMovieName" style="color:var(--text-primary);">--</strong>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;color:var(--text-secondary);">
+                            <span>Ticket Price</span>
+                            <strong id="sumSeatPrice" style="color:var(--text-primary);">--</strong>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;color:var(--text-secondary);">
+                            <span>Selected Seats</span>
+                            <strong id="sumSelectedSeats" style="color:#60a5fa;">None</strong>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border-subtle);font-size:1.1rem;">
+                            <span>Total Payable</span>
+                            <strong id="sumTotalPrice" style="color:#c4b5fd;">Rs. 0.00</strong>
+                        </div>
+                    </div>
+
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label class="form-label" for="customerNameInput">Guest / Customer Name</label>
+                            <input type="text" id="customerNameInput" class="form-control" maxlength="49" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-group" style="display:flex;align-items:flex-start;gap:10px;padding:12px;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid var(--border-subtle);">
+                            <input type="checkbox" id="autoProcessToggle" checked style="margin-top:4px;width:16px;height:16px;accent-color:var(--accent);">
+                            <label for="autoProcessToggle" style="font-size:0.84rem;color:var(--text-secondary);cursor:pointer;">
+                                <strong style="color:var(--text-primary);display:block;">Instant Ticket Confirmation</strong>
+                                Confirm your seats right away to receive your digital pass immediately. Uncheck to place a hold request for box-office approval.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg" id="confirmBookingBtn" style="width:100%;" disabled>
+                            Confirm Booking
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- DIGITAL TICKET CONFIRMATION -->
+            <section id="confirmationSection" style="display:none;margin-top:36px;">
+                <div class="panel" style="border-color:rgba(34,197,94,0.35);">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title" id="confHeadline">Booking Confirmed</h2>
+                            <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:4px;" id="confSubtext"></p>
+                        </div>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                            <button type="button" class="btn btn-warning btn-sm" id="processPendingNowBtn" style="display:none;">
+                                Confirm Reservation Now
+                            </button>
+                            <a href="bookings.html" class="btn btn-secondary btn-sm">My Bookings</a>
+                        </div>
+                    </div>
+                    <div id="digitalTicketsList"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="brand">
+                        <div class="brand-icon">&#127916;</div>
+                        <div class="brand-text">Cine<span>Book</span></div>
+                    </a>
+                    <p class="footer-brand-desc">
+                        Your premier destination for movie showtimes, interactive seat reservations, and digital cinema passes across IMAX and Dolby Atmos theatres.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Discover</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Now Showing</a></li>
+                        <li><a href="index.html#coming-soon">Coming Soon</a></li>
+                        <li><a href="movies.html">Explore Movies</a></li>
+                        <li><a href="movies.html">Book Tickets</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="bookings.html">My Bookings</a></li>
+                        <li><button type="button" data-info="support">Help &amp; Support</button></li>
+                        <li><button type="button" data-info="contact">Contact Us</button></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><button type="button" data-info="about">About Us</button></li>
+                        <li><button type="button" data-info="privacy">Privacy Policy</button></li>
+                        <li><button type="button" data-info="terms">Terms of Service</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 CineBook Entertainment. All rights reserved.</span>
+                <div class="footer-legal-inline">
+                    <button type="button" data-info="privacy">Privacy Policy</button>
+                    <button type="button" data-info="terms">Terms</button>
+                    <button type="button" data-info="support">Support</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="js/app.js"></script>
+    <script src="js/seats.js"></script>
+</body>
+</html>

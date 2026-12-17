@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Operations &amp; Box Office — CineBook</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+                <div class="brand-icon">&#127916;</div>
+                <div class="brand-text">Cine<span>Book</span></div>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="movies.html" class="nav-link">Movies</a>
+                <a href="bookings.html" class="nav-link">My Bookings</a>
+                <button type="button" class="nav-link" data-info="support" style="background:none;border:none;cursor:pointer;">Help &amp; Support</button>
+                <a href="admin.html" class="nav-link active">Admin</a>
+            </nav>
+            <div class="nav-actions">
+                <form class="nav-search" id="navSearchForm">
+                    <span class="search-icon">&#128269;</span>
+                    <input type="text" id="navSearchInput" placeholder="Search movies...">
+                </form>
+                <div id="authArea"></div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">&#9776;</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+            <div>
+                <h1>Cinema Operations &amp; Box Office</h1>
+                <p>Manage active movie listings, confirm pending reservations, monitor hall occupancy, and track revenue.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="adminRefreshBtn">&#8635; Refresh Dashboard</button>
+        </div>
+    </section>
+
+    <main class="section">
+        <div class="container" style="display:flex;flex-direction:column;gap:28px;">
+            <!-- KPI STATS -->
+            <div class="stats-grid" id="adminStatsGrid">
+                <div class="stat-card">
+                    <span class="stat-label">Now Showing Titles</span>
+                    <span class="stat-value" id="admTotalMovies">--</span>
+                    <span class="stat-sub">Active screen listings</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Confirmed Tickets</span>
+                    <span class="stat-value" id="admTotalBookings">--</span>
+                    <span class="stat-sub" id="admCancelledSub">-- cancelled</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Available Seats</span>
+                    <span class="stat-value" style="color:var(--seat-available);" id="admAvailableSeats">--</span>
+                    <span class="stat-sub" id="admSeatCapacitySub">of -- total seats</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Pending Reservations</span>
+                    <span class="stat-value" style="color:var(--seat-pending);" id="admPendingBookings">--</span>
+                    <span class="stat-sub" id="admQueuePtrSub">Awaiting confirmation</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Box Office Revenue</span>
+                    <span class="stat-value" style="color:#c4b5fd;" id="admRevenue">Rs. --</span>
+                    <span class="stat-sub">From confirmed ticket sales</span>
+                </div>
+            </div>
+
+            <!-- ADD MOVIE + VIEW MOVIES -->
+            <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:24px;align-items:start;" class="admin-two-col">
+                <!-- ADD MOVIE FORM -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Add New Movie</h2>
+                        <span class="badge badge-purple">Now Showing</span>
+                    </div>
+                    <form id="addMovieForm">
+                        <div class="form-group">
+                            <label class="form-label" for="movieIdInput">Movie ID (optional)</label>
+                            <input type="number" id="movieIdInput" class="form-control" min="1" max="999999" placeholder="Auto-assigned if blank">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="movieNameInput">Movie Title *</label>
+                            <input type="text" id="movieNameInput" class="form-control" maxlength="49" placeholder="e.g. Avatar: Fire and Ash" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="moviePriceInput">Ticket Price (Rs.) *</label>
+                            <input type="number" id="moviePriceInput" class="form-control" min="1" step="0.01" placeholder="e.g. 240" required>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                            <div class="form-group">
+                                <label class="form-label" for="movieGenreInput">Genre</label>
+                                <input type="text" id="movieGenreInput" class="form-control" placeholder="Action / Sci-Fi">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="movieLangInput">Language</label>
+                                <input type="text" id="movieLangInput" class="form-control" placeholder="English">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Publish Movie</button>
+                    </form>
+                </div>
+
+                <!-- VIEW & SEARCH MOVIES -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Movie Listings</h2>
+                        <div style="display:flex;gap:8px;">
+                            <input type="text" id="adminMovieSearch" class="form-control" style="width:190px;padding:7px 12px;" placeholder="Search movie title...">
+                            <button type="button" class="btn btn-secondary btn-sm" id="adminSearchBtn">Search</button>
+                        </div>
+                    </div>
+                    <div class="table-wrap" id="adminMoviesTable"></div>
+                </div>
+            </div>
+
+            <!-- PENDING TICKET RESERVATIONS -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Pending Ticket Reservations</h2>
+                        <p style="font-size:0.85rem;color:var(--text-secondary);" id="queueMetaLine">Checking pending reservations...</p>
+                    </div>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-success btn-sm" id="processOneBtn">Confirm Next Booking</button>
+                        <button type="button" class="btn btn-warning btn-sm" id="processAllBtn">Confirm All Pending</button>
+                    </div>
+                </div>
+                <div id="adminPendingTable"></div>
+            </div>
+
+            <!-- RECENT BOOKING HISTORY -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Recent Ticket Orders</h2>
+                        <p style="font-size:0.85rem;color:var(--text-secondary);" id="stackMetaLine">Loading order history...</p>
+                    </div>
+                </div>
+                <div id="adminHistoryTable"></div>
+            </div>
+
+            <!-- AUDITORIUM OCCUPANCY OVERVIEW -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Auditorium Occupancy Overview</h2>
+                    <span class="badge badge-green">Live Seat Status</span>
+                </div>
+                <div class="occupancy-grid" id="occupancyVisualizer"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="brand">
+                        <div class="brand-icon">&#127916;</div>
+                        <div class="brand-text">Cine<span>Book</span></div>
+                    </a>
+                    <p class="footer-brand-desc">
+                        Your premier destination for movie showtimes, interactive seat reservations, and digital cinema passes across IMAX and Dolby Atmos theatres.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Discover</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Now Showing</a></li>
+                        <li><a href="index.html#coming-soon">Coming Soon</a></li>
+                        <li><a href="movies.html">Explore Movies</a></li>
+                        <li><a href="movies.html">Book Tickets</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="bookings.html">My Bookings</a></li>
+                        <li><button type="button" data-info="support">Help &amp; Support</button></li>
+                        <li><button type="button" data-info="contact">Contact Us</button></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><button type="button" data-info="about">About Us</button></li>
+                        <li><button type="button" data-info="privacy">Privacy Policy</button></li>
+                        <li><button type="button" data-info="terms">Terms of Service</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 CineBook Entertainment. All rights reserved.</span>
+                <div class="footer-legal-inline">
+                    <button type="button" data-info="privacy">Privacy Policy</button>
+                    <button type="button" data-info="terms">Terms</button>
+                    <button type="button" data-info="support">Support</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+    <style>
+        @media (max-width: 960px) {
+            .admin-two-col { grid-template-columns: 1fr !important; }
+        }
+    </style>
+</body>
+</html>

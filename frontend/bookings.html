@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings — CineBook</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand">
+                <div class="brand-icon">&#127916;</div>
+                <div class="brand-text">Cine<span>Book</span></div>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="movies.html" class="nav-link">Movies</a>
+                <a href="bookings.html" class="nav-link active">My Bookings</a>
+                <button type="button" class="nav-link" data-info="support" style="background:none;border:none;cursor:pointer;">Help &amp; Support</button>
+                <a href="admin.html" class="nav-link">Admin</a>
+            </nav>
+            <div class="nav-actions">
+                <form class="nav-search" id="navSearchForm">
+                    <span class="search-icon">&#128269;</span>
+                    <input type="text" id="navSearchInput" placeholder="Search movies...">
+                </form>
+                <div id="authArea"></div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">&#9776;</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+            <div>
+                <h1>My Bookings</h1>
+                <p>View your digital tickets, track pending seat holds, or manage cancellations anytime.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="refreshBookingsBtn">&#8635; Refresh</button>
+        </div>
+    </section>
+
+    <main class="section">
+        <div class="container" style="display:flex;flex-direction:column;gap:28px;">
+            <!-- PENDING RESERVATIONS -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Pending Reservation Requests</h2>
+                        <p style="font-size:0.86rem;color:var(--text-secondary);">Seat holds awaiting ticket confirmation.</p>
+                    </div>
+                    <button type="button" class="btn btn-warning btn-sm" id="processQueueUserBtn" style="display:none;">
+                        Confirm Next Reservation
+                    </button>
+                </div>
+                <div id="pendingBookingsContainer">
+                    <div class="loading-box"><div class="spinner"></div><span>Loading pending reservations...</span></div>
+                </div>
+            </div>
+
+            <!-- BOOKING HISTORY -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Booking History</h2>
+                        <p style="font-size:0.86rem;color:var(--text-secondary);">Your recent ticket orders. Eligible confirmed bookings can be cancelled for an immediate seat release.</p>
+                    </div>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                        <input type="text" id="bookingFilterInput" class="form-control" style="width:210px;padding:8px 12px;" placeholder="Filter by ID or name...">
+                        <select id="bookingStatusFilter" class="form-control" style="width:150px;padding:8px 12px;">
+                            <option value="ALL">All Statuses</option>
+                            <option value="CONFIRMED">Confirmed</option>
+                            <option value="CANCELLED">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="historyBookingsContainer">
+                    <div class="loading-box"><div class="spinner"></div><span>Loading booking history...</span></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- CANCEL CONFIRMATION DIALOG -->
+    <div class="modal-backdrop" id="cancelModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Confirm Cancellation</h3>
+                <button class="modal-close" type="button" id="closeCancelModal">&times;</button>
+            </div>
+            <p style="color:var(--text-secondary);margin-bottom:20px;" id="cancelModalText">
+                Are you sure you want to cancel this booking?
+            </p>
+            <div style="display:flex;gap:12px;justify-content:flex-end;">
+                <button type="button" class="btn btn-secondary" id="abortCancelBtn">Keep Ticket</button>
+                <button type="button" class="btn btn-primary" id="confirmCancelBtn">Yes, Cancel Ticket</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="brand">
+                        <div class="brand-icon">&#127916;</div>
+                        <div class="brand-text">Cine<span>Book</span></div>
+                    </a>
+                    <p class="footer-brand-desc">
+                        Your premier destination for movie showtimes, interactive seat reservations, and digital cinema passes across IMAX and Dolby Atmos theatres.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Discover</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Now Showing</a></li>
+                        <li><a href="index.html#coming-soon">Coming Soon</a></li>
+                        <li><a href="movies.html">Explore Movies</a></li>
+                        <li><a href="movies.html">Book Tickets</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="bookings.html">My Bookings</a></li>
+                        <li><button type="button" data-info="support">Help &amp; Support</button></li>
+                        <li><button type="button" data-info="contact">Contact Us</button></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><button type="button" data-info="about">About Us</button></li>
+                        <li><button type="button" data-info="privacy">Privacy Policy</button></li>
+                        <li><button type="button" data-info="terms">Terms of Service</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 CineBook Entertainment. All rights reserved.</span>
+                <div class="footer-legal-inline">
+                    <button type="button" data-info="privacy">Privacy Policy</button>
+                    <button type="button" data-info="terms">Terms</button>
+                    <button type="button" data-info="support">Support</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="js/app.js"></script>
+    <script src="js/bookings.js"></script>
+</body>
+</html>
